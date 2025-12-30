@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+        .player {
+            background: #222;
+            width: 300px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .player h2 {
+            margin-bottom: 10px;
+        }
+        .controls button {
+            background: #c33764;
+            border: none;
+            color: #fff;
+            padding: 10px 15px;
+            margin: 10px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .controls button:hover {
+            background: #ff4d88;
+        }
+        input[type=range] {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="player">
+    <h2 id="title">My Music</h2>
+    <audio id="audio" src="song1.mp3"></audio>
+
+    <input type="range" id="progress" value="0">
+
+    <div class="controls">
+        <button onclick="prevSong()">⏮</button>
+        <button onclick="playPause()">▶️ / ⏸</button>
+        <button onclick="nextSong()">⏭</button>
+    </div>
+</div>
+
+<script>
+    const songs = [
+        "song1.mp3",
+        "song2.mp3",
+        "song3.mp3"
+    ];
+
+    let songIndex = 0;
+    const audio = document.getElementById("audio");
+    const progress = document.getElementById("progress");
+    const title = document.getElementById("title");
+
+    function loadSong(index) {
+        audio.src = songs[index];
+        title.innerText = songs[index];
+        audio.load();
+        audio.play();
+    }
+
+    function playPause() {
+        if (audio.paused) audio.play();
+        else audio.pause();
+    }
+
+    function nextSong() {
+        songIndex = (songIndex + 1) % songs.length;
+        loadSong(songIndex);
+    }
+
+    function prevSong() {
+        songIndex = (songIndex - 1 + songs.length) % songs.length;
+        loadSong(songIndex);
+    }
+
+    audio.addEventListener("timeupdate", () => {
+        progress.value = (audio.currentTime / audio.duration) * 100 || 0;
+    });
+
+    progress.addEventListener("input", () => {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+    });
+</script>
+
+</body>
+</html>
